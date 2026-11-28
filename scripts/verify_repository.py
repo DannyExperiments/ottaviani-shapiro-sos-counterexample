@@ -376,6 +376,8 @@ def verify_privacy() -> None:
         ".json", ".cff", ".toml", ".sh",
     }
     for path in ROOT.rglob("*"):
+        if path.is_relative_to(ROOT / "formalization" / ".lake"):
+            continue
         relative = path.relative_to(ROOT)
         if ".git" in relative.parts or not path.is_file():
             continue
@@ -391,6 +393,8 @@ def verify_ledger() -> None:
     ledger = ROOT / "SHA256SUMS.txt"
     expected_files: set[str] = set()
     for path in ROOT.rglob("*"):
+        if path.is_relative_to(ROOT / "formalization" / ".lake"):
+            continue
         relative = path.relative_to(ROOT)
         if ".git" in relative.parts:
             continue
