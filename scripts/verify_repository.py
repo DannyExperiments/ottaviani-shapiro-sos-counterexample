@@ -29,6 +29,12 @@ def verify_required_files() -> None:
     required = [
         ".gitattributes",
         ".gitignore",
+        ".github/workflows/lean.yml",
+        "formalization/lean/QuarticWitness.lean",
+        "formalization/verify.py",
+        "formalization/lean-toolchain",
+        "formalization/lakefile.toml",
+        "formalization/lake-manifest.json",
         ".github/workflows/pdf.yml",
         ".github/workflows/publish-v1.0.0.yml",
         ".github/workflows/replay.yml",
@@ -103,15 +109,13 @@ def verify_workflows() -> None:
         "[![Verifier replay](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/replay.yml/badge.svg)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/replay.yml)",
         "[![PDF build](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/pdf.yml)",
         "[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21875289-blue.svg)](https://doi.org/10.5281/zenodo.21875289)",
+        '[![Quartic zero-set Lean verification](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/lean.yml)',
     ])
     if not readme.startswith(
         "# A counterexample to the Ottaviani--Shapiro isolated-zero conjecture\n\n"
         + badge_block
     ):
-        fail("three public-main workflow badges must be visible below the title")
-    if "actions/workflows/lean" in readme.lower():
-        fail("Lean badge is forbidden without a scope-matched kernel theorem")
-
+        fail("expected public workflow and DOI badges must be visible below the title")
     publish = (
         ROOT / ".github/workflows/publish-v1.0.0.yml"
     ).read_text(encoding="utf-8")

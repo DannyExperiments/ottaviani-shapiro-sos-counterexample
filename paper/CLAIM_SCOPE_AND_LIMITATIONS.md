@@ -25,7 +25,7 @@
 - no matching upper bound for the general family;
 - no classification of extremizers;
 - no absolute historical-priority claim;
-- no peer-review or proof-assistant-verification claim.
+- no human peer-review claim. The post-release [Lean certificate](../formalization/README.md) covers the real zero set of the explicit witness.
 
 ## Priority language
 

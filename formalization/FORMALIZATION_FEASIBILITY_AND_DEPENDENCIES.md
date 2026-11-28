@@ -1,5 +1,7 @@
 # Formalization feasibility and dependencies
 
+This is the historical pre-implementation assessment. For the completed zero-set certificate, see the [current formalization status](README.md).
+
 ## Assessment
 
 ```text
