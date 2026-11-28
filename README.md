@@ -4,9 +4,10 @@
 [![Verifier replay](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/replay.yml/badge.svg)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/pdf.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21875289-blue.svg)](https://doi.org/10.5281/zenodo.21875289)
+[![Quartic zero-set Lean verification](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/lean.yml)
 
-No Lean badge is authorized: no scope-matched theorem is kernel checked.
-All three workflow badges and targets were anonymously tested after successful
+The [Lean certificate](formalization/README.md) proves that the displayed sum of squares of nine degree-at-most-two polynomials has exactly 1,152 real zeros, all isolated, exceeding 2¹⁰.
+The three August workflow badges and targets were anonymously tested after successful
 public-`main` runs at commit
 `78a6a49461df990abf01a8d5089fcd074002fd36`.
 
@@ -117,7 +118,7 @@ archived version.
 | Exact extremal maximum | Open |
 | Literature/priority | `PRIORITY_AUDIT_PASS_QUALIFIED`: apparently new after documented search through 2026-08-09, moderate confidence; generic/product-grid/SOS ingredients are prior art; absolute priority unclaimed. Three independent lanes are frozen. |
 | Human specialist review | Not obtained |
-| Lean/Aristotle | No kernel-checked formalization yet; request packet only |
+| Lean/Aristotle | Exact real zero count, isolation and strict inequality are kernel-checked in Lean. The general family remains an ordinary proof. |
 | Manuscript source | Designated source; source QA and hostile source-level audit `PASS` |
 | Manuscript PDF | Frozen 3-page A4 artifact rebuilt by PR CI; SHA-256 `32dd500a3a58a944387cb2cd73dcd0aa446d40a993733bbe3e9ddef8e19cb110`; visual preflight `PASS` |
 

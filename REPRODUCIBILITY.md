@@ -43,3 +43,5 @@ cache was incomplete. `paper/BUILD.md` and the pinned, read-only
 `.github/workflows/pdf.yml` define the clean public rebuild gate. That workflow
 and the two exact-evidence workflows now pass on public `main`; their visible
 badges and targets were anonymously tested.
+
+The post-release [Lean certificate](formalization/README.md) checks the real zero count and isolation for the displayed base example. Its pinned CI workflow records an independent build.

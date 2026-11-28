@@ -31,8 +31,7 @@ maximum requested by Problem 3.
 - **Proof:** symbolic and self-contained.
 - **Scripts:** exact corroborating count and family-incidence replay; not the
   proof.
-- **Formalization:** not yet kernel checked. A feasibility report and request
-  packet are included.
+- **Formalization:** the post-release [Lean certificate](formalization/README.md) checks the exact real zero count, discreteness and strict inequality for the base witness.
 - **Manuscript:** `paper/manuscript.tex` is the designated source and
   `paper/manuscript.pdf` is the frozen three-page A4 artifact. Its SHA-256 is
   `32dd500a3a58a944387cb2cd73dcd0aa446d40a993733bbe3e9ddef8e19cb110`.

@@ -5,6 +5,7 @@ The manifest lists every regular repository file. `SHA256SUMS.txt` hashes every
 regular file except itself.
 
 - `.gitattributes`
+- `.github/workflows/lean.yml`
 - `.github/workflows/pdf.yml`
 - `.github/workflows/publish-v1.0.0.yml`
 - `.github/workflows/replay.yml`
@@ -37,7 +38,12 @@ regular file except itself.
 - `formalization/aristotle/DEPENDENCY_MAP.md`
 - `formalization/aristotle/POLY-2200006_ARISTOTLE_REQUEST_PACKET_2026-08-09.zip`
 - `formalization/aristotle/REQUEST.md`
+- `formalization/lake-manifest.json`
+- `formalization/lakefile.toml`
+- `formalization/lean/QuarticWitness.lean`
 - `formalization/lean/README.md`
+- `formalization/lean-toolchain`
+- `formalization/verify.py`
 - `paper/BUILD.md`
 - `paper/BUILD_LOG.txt`
 - `paper/BUILD_STATUS.md`

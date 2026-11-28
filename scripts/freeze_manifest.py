@@ -16,6 +16,8 @@ def files() -> list[Path]:
     current: list[Path] = []
     for path in ROOT.rglob("*"):
         relative = path.relative_to(ROOT)
+        if relative.parts[:2] == ("formalization", ".lake"):
+            continue
         if any(part in EXCLUDED_PARTS for part in relative.parts):
             continue
         if path.is_symlink():
