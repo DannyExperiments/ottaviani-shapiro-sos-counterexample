@@ -19,6 +19,14 @@ The proof, designated manuscript source, frozen three-page PDF, public-safe
 audit reports, and deterministic replay bundle are included below. The result
 refutes Conjecture 4; it does **not** determine the exact maximum in Problem 3.
 
+## Explore the proof in 3D
+
+![Animated diagram. Each dot is one sign choice. Each plane represents one feasible value of t.](visualization/proof.gif)
+
+The quartic is a sum of nine squares. Real zeros can occur only at the nine integer slices. At each slice, exactly two coordinates vanish. The seven remaining signs give 128 distinct points. The two in-plane plotting coordinates encode three and four sign bits, respectively. They are a diagram of the sign vectors in ten variables.
+
+[Download the interactive explorer](https://raw.githubusercontent.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/main/visualization/explorer.zip). Unzip and open `explorer.html` in a browser to rotate the view and select a stage. It works offline. [Read the proof](PROBLEM_AND_PROOF.md) · [Paper (PDF)](paper/manuscript.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.21875290)
+
 ## Original problem
 
 For integers `k,l>=1`, let `tilde#(2k,l)` be the maximum number of isolated

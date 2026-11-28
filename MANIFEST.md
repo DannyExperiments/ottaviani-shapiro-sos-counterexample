@@ -69,3 +69,5 @@ regular file except itself.
 - `scripts/verify.sh`
 - `scripts/verify_repository.py`
 - `verification/README.md`
+- `visualization/explorer.zip`
+- `visualization/proof.gif`
