@@ -29,6 +29,6 @@ jobs:
       - name: Retrieve the pinned library modules for the zero-set proof
         working-directory: formalization
         run: |
-          lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Data.Fintype.BigOperators Mathlib.SetTheory.Cardinal.Finite Mathlib.Topology.Separation.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
+          lake exe cache get Mathlib.Algebra.MvPolynomial.Degrees Mathlib.Tactic.Ring Mathlib.Analysis.Real.Sqrt Mathlib.Data.Fintype.BigOperators Mathlib.SetTheory.Cardinal.Finite Mathlib.Topology.Separation.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
       - name: Kernel-check the zero count, isolation and strict inequality
         run: python3 formalization/verify.py

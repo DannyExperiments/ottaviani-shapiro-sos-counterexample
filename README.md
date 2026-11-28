@@ -6,7 +6,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21875289-blue.svg)](https://doi.org/10.5281/zenodo.21875289)
 [![Quartic zero-set Lean verification](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/actions/workflows/lean.yml)
 
-The [Lean certificate](formalization/README.md) proves that the displayed quartic function has exactly 1,152 real zeros, all isolated, exceeding 2¹⁰.
+The [Lean certificate](formalization/README.md) proves that the displayed sum of squares of nine degree-at-most-two polynomials has exactly 1,152 real zeros, all isolated, exceeding 2¹⁰.
 The three August workflow badges and targets were anonymously tested after successful
 public-`main` runs at commit
 `78a6a49461df990abf01a8d5089fcd074002fd36`.

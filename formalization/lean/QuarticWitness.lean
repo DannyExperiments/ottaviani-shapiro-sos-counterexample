@@ -1,3 +1,5 @@
+import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.SetTheory.Cardinal.Finite
@@ -173,4 +175,55 @@ theorem exceeds_product_bound : 2^10 < Nat.card Zero := by
 #print axioms isolated_zeros
 #print axioms exceeds_product_bound
 
+open MvPolynomial
+
+abbrev Poly := MvPolynomial (Fin 10) ℝ
+
+noncomputable def affineT (a b : ℝ) : Poly := C a * X 0 + C b
+
+theorem affine_degree (a b : ℝ) : (affineT a b).totalDegree ≤ 1 := by
+  apply (totalDegree_add _ _).trans
+  apply max_le
+  · apply (totalDegree_mul _ _).trans
+    simp
+  · simp
+
+/-- The first variable is t. The other nine variables are the coordinates xᵢ. -/
+noncomputable def quadratic (i : Fin 9) : Poly :=
+  X i.succ^2 +
+    if i = 0 then affineT 1 0 * affineT 1 (-8)
+    else affineT (-1) (i.val - 1) * affineT 1 (-(i.val : ℝ))
+
+theorem quadratic_degree (i : Fin 9) : (quadratic i).totalDegree ≤ 2 := by
+  apply (totalDegree_add _ _).trans
+  apply max_le
+  · simp
+  · split <;> exact (totalDegree_mul _ _).trans (Nat.add_le_add (affine_degree _ _) (affine_degree _ _))
+
+noncomputable def polynomial : Poly := ∑ i : Fin 9, quadratic i ^ 2
+
+theorem polynomial_degree : polynomial.totalDegree ≤ 4 := by
+  apply totalDegree_finsetSum_le
+  intro i _
+  exact (totalDegree_pow _ _).trans (by have := quadratic_degree i; omega)
+
+def coords (p : Point) : Fin 10 → ℝ := Fin.cons p.1 p.2
+
+theorem eval_quadratic (p : Point) (i : Fin 9) :
+    eval (coords p) (quadratic i) = (p.2 i)^2 - rad p.1 i := by
+  by_cases h : i = 0 <;> simp [quadratic, h, affineT, rad, coords] <;> ring
+
+theorem eval_polynomial (p : Point) : eval (coords p) polynomial = P p := by
+  simp [polynomial, P, eval_quadratic]
+
+theorem polynomial_witness :
+    (∀ i, (quadratic i).totalDegree ≤ 2) ∧ polynomial.totalDegree ≤ 4 ∧
+    Nat.card {p : Point // eval (coords p) polynomial = 0} = 1152 ∧
+    IsDiscrete {p : Point | eval (coords p) polynomial = 0} := by
+  simpa only [eval_polynomial] using
+    (show (∀ i, (quadratic i).totalDegree ≤ 2) ∧ polynomial.totalDegree ≤ 4 ∧
+          Nat.card Zero = 1152 ∧ IsDiscrete {p : Point | P p = 0} from
+      ⟨quadratic_degree, polynomial_degree, count_zeros, isolated_zeros⟩)
+
+#print axioms polynomial_witness
 end QuarticWitness

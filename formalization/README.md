@@ -12,6 +12,8 @@ The function uses one real variable t and nine indexed real coordinates. Its for
 
 ## Replay
 
-Use the Lean release in [lean-toolchain](lean-toolchain) and the pinned mathlib revision in [lakefile.toml](lakefile.toml). With those dependencies installed, run `python3 formalization/verify.py` from the repository root. The [workflow](../.github/workflows/lean.yml) prepares those exact dependencies and checks the three reported declarations against the standard axiom set.
+Use the Lean release in [lean-toolchain](lean-toolchain) and the pinned mathlib revision in [lakefile.toml](lakefile.toml). With those dependencies installed, run `python3 formalization/verify.py` from the repository root. The [workflow](../.github/workflows/lean.yml) prepares those exact dependencies and checks the four reported declarations against the standard axiom set.
 
-The [Aristotle request](aristotle/REQUEST.md) and [feasibility note](FORMALIZATION_FEASIBILITY_AND_DEPENDENCIES.md) predate this formalization. The original DOI archive records the August release.
+The [Aristotle request](aristotle/REQUEST.md) and [feasibility note](FORMALIZATION_FEASIBILITY_AND_DEPENDENCIES.md) predate this formalization. The checked declaration `polynomial_witness` constructs nine polynomials in `MvPolynomial (Fin 10) ℝ` with total degrees at most two, forms their sum of squares of total degree at most four, and proves that its evaluation on the ten real coordinates is exactly the function counted above. Thus the witness belongs to the sum-of-squares class in the conjecture. The general even-degree family and complex ideal structure use the ordinary proofs in the paper.
+
+The original DOI archive records the August release.
